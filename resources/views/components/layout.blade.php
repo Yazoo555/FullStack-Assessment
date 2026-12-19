@@ -1,0 +1,62 @@
+@props(['title' => 'LoveNote'])
+
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>{{ $title }} &middot; {{ config('app.name', 'Laravel') }}</title>
+
+        @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
+            @vite(['resources/css/app.css', 'resources/js/app.js'])
+        @endif
+    </head>
+    <body class="min-h-screen bg-rose-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100">
+        <header class="border-b border-rose-200 bg-white/80 backdrop-blur dark:border-slate-800 dark:bg-slate-900/80">
+            <nav class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
+                <a href="{{ route('templates.index') }}" class="text-lg font-semibold tracking-tight text-rose-600 dark:text-rose-400">
+                    LoveNote
+                </a>
+
+                <div class="flex flex-wrap items-center gap-2 sm:gap-4">
+                    <a href="{{ route('templates.index') }}" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-rose-100 dark:text-slate-200 dark:hover:bg-slate-800">
+                        Browse templates
+                    </a>
+
+                    @auth
+                        @can('access-admin')
+                            <a href="{{ route('admin.index') }}" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-rose-100 dark:text-slate-200 dark:hover:bg-slate-800">
+                                Admin
+                            </a>
+                        @endcan
+                        <a href="{{ route('dashboard') }}" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-rose-100 dark:text-slate-200 dark:hover:bg-slate-800">
+                            {{ auth()->user()->name }}
+                        </a>
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button type="submit" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-rose-100 dark:text-slate-200 dark:hover:bg-slate-800">
+                                Log out
+                            </button>
+                        </form>
+                    @else
+                        <a href="{{ route('login') }}" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-rose-100 dark:text-slate-200 dark:hover:bg-slate-800">
+                            Log in
+                        </a>
+                        <a href="{{ route('register') }}" class="rounded-lg bg-rose-600 px-3 py-2 text-sm font-medium text-white hover:bg-rose-700">
+                            Register
+                        </a>
+                    @endauth
+                </div>
+            </nav>
+        </header>
+
+        <main class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+            {{ $slot }}
+        </main>
+
+        <footer class="border-t border-rose-200 py-8 text-center text-sm text-slate-500 dark:border-slate-800 dark:text-slate-400">
+            LoveNote &mdash; cards made personal.
+        </footer>
+    </body>
+</html>
