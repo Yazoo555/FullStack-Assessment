@@ -25,6 +25,15 @@
                 <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">
                     Choose a recipient, write a message, and add a photo when you create your card.
                 </p>
+                @auth
+                    <a href="{{ route('cards.create', $template) }}" class="mt-4 inline-block rounded-lg bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-rose-700">
+                        Create a card
+                    </a>
+                @else
+                    <a href="{{ route('login') }}" class="mt-4 inline-block text-sm font-medium text-rose-600 hover:underline dark:text-rose-400">
+                        Log in to create a card
+                    </a>
+                @endauth
             </div>
         </section>
     </div>
