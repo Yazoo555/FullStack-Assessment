@@ -1,6 +1,6 @@
 <x-layout title="Your card preview">
-    <a href="{{ route('templates.index') }}" class="inline-flex items-center gap-2 text-sm font-medium text-rose-600 hover:underline dark:text-rose-400">
-        &larr; All templates
+    <a href="{{ route('cards.index') }}" class="inline-flex items-center gap-2 text-sm font-medium text-rose-600 hover:underline dark:text-rose-400">
+        &larr; My cards
     </a>
 
     <div class="mt-6 grid gap-8 lg:grid-cols-2">
@@ -21,12 +21,26 @@
             <p class="text-slate-600 dark:text-slate-300">
                 Made with the <strong>{{ $card->template->title }}</strong> template.
             </p>
+
             <div class="rounded-xl border border-rose-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-                <h2 class="font-semibold">What's next</h2>
-                <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">
-                    Editing, deleting, and sharing this card will be added in a later phase.
-                </p>
+                <h2 class="font-semibold">Manage this card</h2>
+                <div class="mt-3 flex flex-wrap items-center gap-4">
+                    <a href="{{ route('cards.edit', $card) }}" class="text-sm font-medium text-rose-600 hover:underline dark:text-rose-400">Edit card</a>
+                    <form method="POST" action="{{ route('cards.destroy', $card) }}" onsubmit="return confirm('Delete this card?')">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="text-sm font-medium text-red-600 hover:underline dark:text-red-400">Delete card</button>
+                    </form>
+                </div>
+
+                <div class="mt-4 border-t border-rose-100 pt-4 dark:border-slate-800">
+                    <p class="text-sm font-medium">Share link</p>
+                    <a href="{{ route('shared-cards.show', $card->share_token) }}" class="mt-1 block break-all text-sm text-rose-600 hover:underline dark:text-rose-400">
+                        {{ route('shared-cards.show', $card->share_token) }}
+                    </a>
+                </div>
             </div>
+
             <a href="{{ route('templates.index') }}" class="inline-block text-sm font-medium text-rose-600 hover:underline dark:text-rose-400">
                 Browse more templates &rarr;
             </a>
