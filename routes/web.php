@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Controllers\AdminCardController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\AdminTemplateController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CardController;
 use App\Http\Controllers\DashboardController;
@@ -38,5 +40,17 @@ Route::middleware('auth')->group(function () {
 
     Route::middleware('can:access-admin')->group(function () {
         Route::get('/admin', [AdminController::class, 'index'])->name('admin.index');
+
+        Route::get('/admin/templates', [AdminTemplateController::class, 'index'])->name('admin.templates.index');
+        Route::get('/admin/templates/create', [AdminTemplateController::class, 'create'])->name('admin.templates.create');
+        Route::post('/admin/templates', [AdminTemplateController::class, 'store'])->name('admin.templates.store');
+        Route::get('/admin/templates/{template}/edit', [AdminTemplateController::class, 'edit'])->name('admin.templates.edit');
+        Route::put('/admin/templates/{template}', [AdminTemplateController::class, 'update'])->name('admin.templates.update');
+        Route::post('/admin/templates/{template}/toggle', [AdminTemplateController::class, 'toggle'])->name('admin.templates.toggle');
+        Route::delete('/admin/templates/{template}', [AdminTemplateController::class, 'destroy'])->name('admin.templates.destroy');
+
+        Route::get('/admin/cards', [AdminCardController::class, 'index'])->name('admin.cards.index');
+        Route::get('/admin/cards/{card}', [AdminCardController::class, 'show'])->name('admin.cards.show');
+        Route::delete('/admin/cards/{card}', [AdminCardController::class, 'destroy'])->name('admin.cards.destroy');
     });
 });

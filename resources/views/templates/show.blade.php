@@ -6,7 +6,7 @@
     <div class="mt-6 grid gap-8 lg:grid-cols-2">
         <div class="flex min-h-80 items-center justify-center rounded-2xl border border-rose-200 bg-gradient-to-br from-rose-400 via-pink-400 to-amber-300 p-8 shadow-sm dark:border-slate-800">
             @if ($template->image_path)
-                <img src="{{ $template->image_path }}" alt="Preview of {{ $template->title }}" class="h-full w-full rounded-xl object-cover">
+                <img src="{{ asset('storage/'.$template->image_path) }}" alt="Preview of {{ $template->title }}" class="h-full w-full rounded-xl object-cover">
             @else
                 <div class="w-full max-w-sm rounded-xl bg-white/90 p-8 text-center shadow-lg">
                     <p class="text-xs font-semibold uppercase tracking-widest text-rose-500">A note for</p>

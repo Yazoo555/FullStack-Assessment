@@ -19,7 +19,7 @@
                     <a href="{{ route('templates.show', $template) }}" class="block focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500">
                         <div class="flex h-40 items-center justify-center bg-gradient-to-br from-rose-400 via-pink-400 to-amber-300 p-6">
                             @if ($template->image_path)
-                                <img src="{{ $template->image_path }}" alt="" class="h-full w-full rounded-lg object-cover">
+                                <img src="{{ asset('storage/'.$template->image_path) }}" alt="" class="h-full w-full rounded-lg object-cover">
                             @else
                                 <span class="text-center text-lg font-semibold text-white drop-shadow-sm">{{ $template->title }}</span>
                             @endif
