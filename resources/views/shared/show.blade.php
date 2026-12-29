@@ -24,7 +24,9 @@
                     <p class="mt-6 text-xs text-slate-500">{{ $card->template->title }}</p>
                 </div>
             </div>
-            <p class="mt-6 text-center text-xs text-slate-500 dark:text-slate-400">Made with LoveNote</p>
+            <p class="mt-6 text-center text-xs text-slate-500 dark:text-slate-400">
+                Made with <a href="{{ route('home') }}" class="font-medium text-rose-600 hover:underline dark:text-rose-400">LoveNote</a>
+            </p>
         </main>
     </body>
 </html>

@@ -18,7 +18,7 @@
         </a>
     </div>
 
-    <a href="{{ route('templates.index') }}" class="mt-8 inline-block text-sm font-medium text-rose-600 hover:underline dark:text-rose-400">
-        &larr; Back to templates
+    <a href="{{ route('home') }}" class="mt-8 inline-block text-sm font-medium text-rose-600 hover:underline dark:text-rose-400">
+        &larr; Back to home
     </a>
 </x-layout>
